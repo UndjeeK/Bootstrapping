@@ -1,0 +1,98 @@
+---
+title: "BootStrapping"
+---
+
+### Intro
+
+```{r}
+u = round(runif(50,0,99))
+
+s1 = sample(u,10,F)
+
+#Number of rows = number of random samples 
+#Number of columns is equal to the size of each random sample 
+s2 =  matrix(0,ncol =50 , nrow = 10)
+
+for(i in 1:10){
+  samp = sample(u,50,replace =TRUE)
+  s2[i,]  = samp
+}
+```
+
+# Question 1
+
+```{r}
+library(MASS)
+
+gal = galaxies
+
+hist(galaxies, breaks = 20)
+
+#Median speed of galaxies 
+tobs = median(gal)
+
+#Number of bootstrap samples 
+B = 10000
+
+bs = matrix(0,ncol = length(galaxies),nrow = B)
+
+for(i in 1:B){
+  samp = sample(galaxies,length(galaxies),replace =TRUE)
+  bs[i,]  = samp
+}
+
+
+#Median of each sample 
+tboot = apply(bs,1,median)
+
+#Mean tboot - tobs
+mean(tboot)-tobs
+
+#Standard deviation of bootstrap medians 
+sd(tboot)
+
+#Bootstrap distribution 
+hist(bs,breaks = 20)
+
+#Percintile confidence intervals
+c1 = quantile(bs,0.025)
+
+c2 = quantile(bs,0.975)
+
+
+#Basic bootstrap CI
+CI = c((2*tobs) - c2,(2*tobs)-c1)
+CI
+
+#Mean of bootstrap medians 
+meanBSmeans = mean(bs)
+
+
+SeT = bs-meanBSmeans
+SeT = SeT^2
+SeT = sum(SeT)
+SeT = SeT/9999
+SeT = sqrt(SeT)
+
+#Bootstrap t-confidence intervals for means
+Tstar = bs -  mean(gal)
+
+Tstar = Tstar/SeT
+
+q1 = quantile(Tstar,0.025)
+q1
+
+q2 = quantile(Tstar,0.975)
+q2
+
+tCI = c(mean(gal)-q2*(sd(gal)/sqrt(82)),mean(gal)-q1*(sd(gal)/sqrt(82)))
+tCI
+
+#Percintile C1 for mean 
+c11 = quantile(bs,0.025)
+c21 = quantile(bs,0.975)
+
+#Basic Bootstrap CI 
+CI = c((2*mean(bs)) - c21,(2*mean(bs))-c11)
+CI
+```

@@ -1,0 +1,169 @@
+---
+title: "Notes"
+format: pdf
+editor: visual
+---
+
+# Introduction
+
+-   Ideal world allows you to draw multiple samples from the population and obtain sampling distribution from samples
+
+    ![](images/clipboard-2052855541.png)
+
+    Bootstrap World
+
+<!-- -->
+
+-   Draw multiple bootstrap samples from single sample assuming that sample is representative of the population
+
+-   Create a bootstrap sampling distribution using bootstrap samples
+
+![](images/clipboard-2644551096.png)
+
+### Why bootstrap
+
+-   Understand sampling distribution of an estimator, without the requirement of unreasonable assumptions and complicated theoretical derivations
+
+## Bootstrapping for Statistical Inference
+
+-   Estimate parameters
+
+    -   Means
+
+    -   Correlation coefficient
+
+    -   Ratio
+
+    -   Median
+
+    -   Variance
+
+    -   Regression coefficient
+
+    -   Probability
+
+-   Parameter: theta (can be vector)
+
+-   Estimator:
+
+#### How good is estimator (theta hat)
+
+-   Standard error of theta hat
+
+-   Bias of theta hat
+
+# Bootstrapping in Machine Learning
+
+![](images/clipboard-4173358610.png)
+
+## Bootstrapping Principle
+
+-   Treat F-hat (sample) as if this is population and do repeated sampling from this "population"
+
+-   Assume the behavior of the T\* relative to the hat is the same as the of T relative to theta
+
+![](images/clipboard-1725761422.png)
+
+### What if T != theta
+
+-   T estimator
+
+-   Theta is parameter
+
+#### Example
+
+-   If the median (T) is used to estimate the population mean(theta), then T\* are bootstrapped medians, theta-hat is the sample mean
+
+![](images/clipboard-1434909513.png)
+
+# Bias
+
+![](images/clipboard-2064819651.png)
+
+-   Expected value of bootstrap mean minus sample mean
+
+# Standard Error
+
+![](images/clipboard-505016744.png)
+
+# Bootstrap Distribution
+
+![](images/clipboard-1346217666.png)
+
+# Confidence Intervals
+
+## Basic Bootstrap Confidence Interval
+
+![](images/clipboard-3554253092.png)
+
+## Bootstrap Percentile Interval
+
+![](images/clipboard-2350715448.png)
+
+# Different Confidence Intervals
+
+![](images/clipboard-3214066882.png)
+
+## Percentile vs Basic
+
+![](images/clipboard-3865024953.png)
+
+-   Percentile works better for skew data
+
+### Mean, skew, n = 50
+
+![](images/clipboard-2011013807.png)
+
+# Bootstrap t Confidence Intervals
+
+-   Works very well for skew data
+
+-   Instead of assuming t, we bootstrap its distribution
+
+-   t distribution:
+
+![](images/clipboard-1727894186.png)
+
+#### Bootstrap t-distribution
+
+![](images/clipboard-3000872596.png)
+
+#### Bootstrap Confidence intervals for mu
+
+![](images/clipboard-3247874878.png)
+
+# Bootstrapping for regression
+
+## Nonparametric
+
+-   No assumptions about model, distribution, sample observations
+
+### Regression
+
+-   Sample pairs/ multivariate points (xi,yi)
+
+## Semi-parametric
+
+-   Re sample residuals, assume model parameters and use original x values
+
+![](images/clipboard-3570932357.png)
+
+## Parametric
+
+-   Assume model is correct/ sample from ![](images/clipboard-3612341793.png)
+
+### Regression
+
+![](images/clipboard-108871951.png)
+
+# Bootstrapping to the Rescue Example 1
+
+![](images/clipboard-137714739.png)
+
+# Prediction Intervals for GLMs
+
+![](images/clipboard-1974159743.png)
+
+# SEs for Lowess
+
+![](images/clipboard-3408702850.png)

@@ -1,0 +1,51 @@
+---
+title: "Bootstrapping Notes"
+format: beamer
+editor: visual
+---
+
+# Introduction
+
+-   Ideal world allows you to draw multiple samples from the population and obtain sampling distribution from samples
+
+![](images/clipboard-761007206.png)
+
+### Bootstrap World
+
+-   Draw multiple bootstrap samples from single sample assuming that sample is representative of the population
+
+-   Create a bootstrap sampling distribution using bootstrap samples
+
+![](images/clipboard-1339213146.png)
+
+### Why bootstrap
+
+-   Understand sampling distribution of an estimator, without the requirement of unreasonable assumptions and complicated theoretical derivations
+
+## Bootstrapping for Statistical Inference
+
+-   Estimate parameters
+
+    -   Means
+
+    -   Correlation coefficient
+
+    -   Ratio
+
+    -   Median
+
+    -   Variance
+
+    -   Regression coefficient
+
+    -   Probability
+
+-   Parameter: $theta$ (can be vector)
+
+-   Estimator:
+
+#### How good is estimator (\$\\hat{\\theta}\$)
+
+-   Standard error of theta hat
+
+-   Bias of theta hat

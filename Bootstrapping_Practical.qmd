@@ -1,0 +1,160 @@
+---
+title: "Bootstrapping Practical"
+format: html
+editor: visual
+---
+
+# Introduction 
+
+```{r}
+u = round(runif(50,0,99))
+u
+
+# matrix to store the bootstrap samples
+bstr <- matrix(0,ncol =length(pdelays),nrow =B)
+
+for(i in 1:B){
+  samp = sample(pdelays,size =length(pdelays),replace =TRUE)
+  bstr[i,]  = samp
+}
+
+#Draw random sample of size 10 from u without replacemenet 
+draw_One = sample(u,10,F)
+
+#Draw 10 random samples of size 50 from u with replacement 
+
+#Matrix to store samples 
+draw_Two = matrix(0,ncol = length(u), nrow = 10)
+
+#Drawing samples
+for(i in 1:10){
+  #Draw sample with replacement from u 
+  samp = sample(u,50,T)
+  
+  #Add sample to row i of matrix 
+  draw_Two[i,] = samp
+}
+
+draw_Two
+```
+
+# Question 1
+
+```{r}
+library(MASS)   # Modern Applied Statistics with S 
+                # (Venables and Ripley, 2004)
+
+gal <- galaxies     # data set on velocities (km/s) 
+                    #of 82 galaxies
+
+hist(galaxies, breaks = 20)
+
+## MEDIAN speed of galaxies (sample statistic)
+tobs <- median(gal)       # T(X)
+
+meanObs = mean(gal)
+
+#Number of bootstrap samples 
+B = 10000
+
+#Matrix to store bootstrap samples 
+bs = matrix(0,ncol = length(gal),nrow = B)
+
+#Median of bootstrap samples 
+tboot = c()
+
+#Generate boostrap samples 
+for(i in 1:B) {
+  
+  #Create sample 
+  s = sample(gal,length(gal),T)
+  
+  #Compute median (1st way)
+  tboot = c(tboot,median(s))
+  
+  #Add sample to matrix 
+  bs[i,] = s
+}
+
+#More efficient way to compute median
+tboot = apply(bs,1,median)
+
+bsmean = apply(bs,1,mean)
+
+#mean(tboot) - tobs (Bias)
+mean(tboot) - tobs
+
+#Standard deviation of tboot
+sd(tboot)
+
+hist(tboot,breaks = 20)
+
+#Percentile confidence interval for median galaxy speed 
+c1 = quantile(tboot,0.025)
+c1
+
+c2 = quantile(tboot,0.975)
+c2
+
+percentile_CI = c(c1,c2)
+percentile_CI
+
+
+#Basic bootstrap confidence intervals 
+basic_CI = c(2*tobs-c2,2*tobs-c1)
+basic_CI
+
+#Percentile confidence interval for mean galaxy speed 
+c1_Mean = quantile(bsmean,0.025)
+
+c2_Mean = quantile(bsmean,0.975)
+
+percentile_CI_mean = c(c1_Mean,c2_Mean)
+
+#Basic bootstrap confidence interval 
+basic_CI_mean = c(2*meanObs - c2, 2*meanObs - c1)
+basic_CI_mean
+
+
+#Standard error for bootstrap estimates 
+
+#Compute sum of differences
+sum1 = sum((bsmean-mean(bsmean))^2)
+
+#Divide by b-1 
+sum1 = sum1/B-1
+
+sqrt(sum1)
+
+#SD
+sdBsMeans = sqrt(sum1Squared)
+sdBsMeans
+
+#Creating bootstrap t-distribution
+
+t_stars = c()
+for(i in 1:B) {
+  s = bs[i,]
+  
+  #Mean value 
+  meanVal = mean(s)
+  
+  #sd value 
+  sdVal = sd(s)
+  
+  t_star = (meanVal - meanObs)/(sdVal/sqrt(82))
+  
+  t_stars = c(t_stars,t_star)
+  
+}
+
+#Bootstrap t confindence interval 
+q1 = quantile(t_stars,0.025)
+q2 = quantile(t_stars,0.975)
+
+#Sample sd
+sample_sd = sd(gal)
+
+t_confint = c(meanObs - (q2*sample_sd/sqrt(82)),meanObs - (q1*sample_sd/sqrt(82)))
+t_confint
+```

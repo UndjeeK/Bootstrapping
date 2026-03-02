@@ -1,0 +1,72 @@
+---
+title: "BootStrapping"
+---
+
+# Introduction 
+
+```{r}
+u = round(runif(50,0,99))
+
+U1 = sample(u,10,F)
+
+U2 = c() 
+
+for(i in 1:10) {
+  U2 = c(U2, sample(u,50,T))
+}
+
+U2
+
+U2 = matrix(U2,50,10)
+U2
+```
+
+# Question 1: Median Speed of Galaxies 
+
+```{r}
+set.seed(1)
+library(MASS)
+
+gal = galaxies
+
+tobs = median(gal)
+
+hist(galaxies, breaks = 20)
+
+B = c()
+tboot = c()
+
+for(i in 1:10000) {
+  B = c(B,sample(gal,82,T))
+  
+  tboot = c(tboot,median(B))
+}
+
+mean(tboot)
+
+B = matrix(B,1000,82)
+
+B
+
+mean(tboot) - tobs
+
+sd(tboot)
+
+hist(B)
+
+c1 = quantile(tboot,0.05)
+c1
+
+c2 = quantile(tboot,0.975)
+
+#Basic Bootstrap CI 
+BSCI = c((2*tobs) - c2,(2*tobs)-c1)
+BSCI
+
+#Standard error in bootstrap medians 
+se = (1/(1000)) * (sum((tboot-mean(tboot)^2)))
+se
+```
+
+\
+
